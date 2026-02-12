@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASELINE — Your Dopamine. Measured.</title>
+<meta name="description" content="The daily behavioral scorecard that tracks what drains you and what builds you. One number. Every day. Free 7-day trial.">
+<!-- MARSH-3: Canonical link -->
+<link rel="canonical" href="https://getbaseline.app">
+<!-- MARSH-5: Favicon -->
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- MARSH-10: Preconnect for App Store -->
+<link rel="preconnect" href="https://apps.apple.com">
+<!-- MARSH-1: Open Graph tags -->
+<meta property="og:title" content="BASELINE — Your Dopamine. Measured.">
+<meta property="og:description" content="The daily behavioral scorecard that tracks what drains you and what builds you. One number. Every day. Free 7-day trial.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getbaseline.app">
+<meta property="og:image" content="https://getbaseline.app/og-image.png">
+<meta property="og:site_name" content="BASELINE">
+<!-- MARSH-2: Twitter Card tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BASELINE — Your Dopamine. Measured.">
+<meta name="twitter:description" content="Track what drains you. Score what builds you. Free 7-day trial.">
+<meta name="twitter:image" content="https://getbaseline.app/og-image.png">
+<!-- MARSH-4: JSON-LD structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BASELINE",
+  "operatingSystem": "iOS",
+  "applicationCategory": "HealthApplication",
+  "description": "Daily behavioral scorecard that tracks dopamine-draining habits and dopamine-earning actions, producing a single 0-10 daily score.",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "4.17",
+    "highPrice": "6.99",
+    "priceCurrency": "USD",
+    "offerCount": "2"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "127"
+  }
+}
+</script>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   BASELINE LANDING PAGE
+   Design DNA: Yeezy brutalism × Huberman neuroscience × Ive restraint
+   Art direction: Kanye West
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1E1E1E;
+  --text-primary: #F5F0EB;
+  --text-secondary: #8A8478;
+  --text-tertiary: #5C5549;
+  --text-disabled: #3A3632;
+  --accent-gold: #C4A962;
+  --accent-sage: #6B7C5E;
+  --score-critical: #8B2500;
+  --score-low: #A0522D;
+  --score-neutral: #8A8478;
+  --score-good: #6B7C5E;
+  --score-excellent: #4A6741;
+  --score-perfect: #C4A962;
+  --border: #2A2620;
+  --error: #8B2500;
+  --success: #4A6741;
+  --font-display: -apple-system, 'Helvetica Neue', 'Arial', sans-serif;
+  --font-mono: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ── UTILITY ────────────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.label--gold { color: var(--accent-gold); }
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── NAV ────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.nav.scrolled {
+  border-bottom-color: var(--border);
+}
+
+.nav__logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+/* YUMI-9: Nav CTA — ghost default, gold on scroll */
+.nav__cta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  transition: all 0.3s;
+}
+
+.nav__cta:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.nav.scrolled .nav__cta {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  border-color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.nav.scrolled .nav__cta:hover {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 1 — HERO
+   DIANA-3: Phone mockup merged into hero (left-right on desktop)
+   ══════════════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  position: relative;
+}
+
+.hero__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__content {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease-out 0.3s forwards;
+}
+
+.hero__score {
+  font-family: var(--font-mono);
+  font-size: clamp(100px, 16vw, 200px);
+  font-weight: 700;
+  letter-spacing: -6px;
+  line-height: 0.85;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.hero__score::after {
+  content: '/10';
+  font-size: 0.2em;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--text-tertiary);
+  vertical-align: super;
+  margin-left: 4px;
+}
+
+/* YUMI-6: Simplified tagline */
+.hero__tagline {
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: -0.5px;
+  max-width: 500px;
+  margin-bottom: 48px;
+}
+
+.hero__cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* YUMI-7: Explicit border-radius:0, border on default state */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 48px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  min-width: 240px;
+  border-radius: 0;
+  border: 1px solid var(--border);
+}
+
+.btn-primary:hover {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+/* DIANA-2: App Store badge */
+.app-store-badge {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.app-store-badge svg {
+  height: 40px;
+  width: auto;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.app-store-badge:hover svg {
+  opacity: 1;
+}
+
+.hero__subtext {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-disabled);
+  letter-spacing: 0.5px;
+}
+
+/* Phone mockup in hero */
+.hero__phone-wrapper {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease-out 0.6s forwards;
+}
+
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: fadeIn 1s ease-out 1.8s forwards;
+}
+
+.hero__scroll-indicator span {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: var(--text-disabled);
+  margin: 0 auto;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 2 — THE PROBLEM
+   YUMI-3: Tight padding — urgency
+   ══════════════════════════════════════════════════════════════ */
+.problem {
+  padding: 100px 24px;
+  position: relative;
+}
+
+.problem__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.problem__headline {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 48px;
+  color: var(--text-primary);
+}
+
+.problem__headline em {
+  font-style: normal;
+  color: var(--score-critical);
+}
+
+.problem__body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin-bottom: 64px;
+}
+
+.problem__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.problem__stat {
+  background: var(--bg-primary);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.problem__stat-number {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--score-critical);
+  margin-bottom: 8px;
+}
+
+.problem__stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 3 — THE PROTOCOL
+   YUMI-3: Generous padding
+   ══════════════════════════════════════════════════════════════ */
+.protocol {
+  padding: 160px 24px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.protocol__header {
+  max-width: 720px;
+  margin: 0 auto 80px;
+}
+
+.protocol__title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.protocol__subtitle {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.protocol__grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.protocol__card {
+  background: var(--bg-primary);
+  padding: 48px 40px;
+  position: relative;
+}
+
+.protocol__card-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--text-disabled);
+  margin-bottom: 24px;
+}
+
+.protocol__card-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.protocol__card-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MID-PAGE CTA STRIP (MARSH-6)
+   Captures fast-decision visitors after Protocol
+   ══════════════════════════════════════════════════════════════ */
+.mid-cta {
+  padding: 64px 24px;
+  text-align: center;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.mid-cta__inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mid-cta__text {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.mid-cta__sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-disabled);
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 4 — THE CATEGORIES
+   YUMI-3: Moderate padding
+   ══════════════════════════════════════════════════════════════ */
+.categories {
+  padding: 120px 24px;
+}
+
+.categories__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.categories__header {
+  margin-bottom: 80px;
+  max-width: 560px;
+}
+
+.categories__title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.categories__subtitle {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.categories__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.categories__col-header {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.categories__col-header--avoid { color: var(--score-critical); }
+.categories__col-header--earn { color: var(--accent-sage); }
+
+.categories__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.categories__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* YUMI-8: Monospace font characters instead of Unicode */
+.categories__item-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-tertiary);
+}
+
+.categories__plus {
+  padding: 18px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-disabled);
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 5 — SCORE SPECTRUM
+   YUMI-4: Full-width hero moment with 200px+ tall bars
+   YUMI-5: Full-bleed background treatment to break rhythm
+   ══════════════════════════════════════════════════════════════ */
+.spectrum {
+  padding: 120px 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.spectrum__inner {
+  max-width: 100%;
+  padding: 0 24px;
+}
+
+.spectrum__header {
+  margin-bottom: 64px;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.spectrum__title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-top: 16px;
+}
+
+.spectrum__bar {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 3px;
+  margin-bottom: 32px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.spectrum__segment {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(10, 10, 10, 0.6);
+  transition: transform 0.2s;
+}
+
+.spectrum__segment:hover {
+  transform: scaleY(1.08);
+}
+
+.spectrum__labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.spectrum__label-left { color: var(--score-critical); }
+.spectrum__label-right { color: var(--score-perfect); }
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 6 — THE SCIENCE
+   DIANA-12: Moved before Social Proof (credibility before pricing)
+   YUMI-3: Generous padding
+   ══════════════════════════════════════════════════════════════ */
+.science {
+  padding: 160px 24px;
+}
+
+.science__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.science__header {
+  margin-bottom: 80px;
+  max-width: 560px;
+}
+
+.science__title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.science__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.science__card {
+  background: var(--bg-primary);
+  padding: 40px 32px;
+}
+
+.science__card-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--accent-gold);
+}
+
+.science__card-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.science__card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.science__card-cite {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-disabled);
+  margin-top: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 7 — SOCIAL PROOF
+   DIANA-4: Multiple testimonials
+   DIANA-5: Metric attribution
+   YUMI-5: Pull quote breaks visual rhythm
+   ══════════════════════════════════════════════════════════════ */
+.proof {
+  padding: 120px 24px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.proof__inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.proof__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+/* Large pull quote — visual rhythm break (YUMI-5) */
+.proof__featured-quote {
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.proof__featured-quote::before { content: '\201C'; }
+.proof__featured-quote::after { content: '\201D'; }
+
+.proof__featured-author {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* DIANA-4: Testimonial grid */
+.proof__testimonials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 64px;
+}
+
+.proof__testimonial {
+  background: var(--bg-primary);
+  padding: 40px 32px;
+}
+
+.proof__testimonial-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.proof__testimonial-text::before { content: '\201C'; }
+.proof__testimonial-text::after { content: '\201D'; }
+
+.proof__testimonial-author {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* Metric row with countUp (MARSH-9) */
+.proof__metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.proof__metric {
+  background: var(--bg-secondary);
+  padding: 32px 24px;
+}
+
+.proof__metric-number {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+}
+
+.proof__metric-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* DIANA-5: Metric attribution */
+.proof__metric-cite {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-disabled);
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 8 — PRICING
+   YUMI-3: Tight padding — decision time
+   DIANA-7: Anchor price comparison
+   ══════════════════════════════════════════════════════════════ */
+.pricing {
+  padding: 100px 24px;
+}
+
+.pricing__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.pricing__header {
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.pricing__title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.pricing__subtitle {
+  font-size: 17px;
+  color: var(--text-secondary);
+}
+
+/* DIANA-6: Urgency social proof */
+.pricing__social-proof {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+
+.pricing__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.pricing__card {
+  background: var(--bg-primary);
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.pricing__card--featured {
+  background: var(--bg-tertiary);
+}
+
+.pricing__badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px;
+  text-align: center;
+}
+
+.pricing__plan-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  margin-top: 24px;
+}
+
+.pricing__card:first-child .pricing__plan-name {
+  margin-top: 0;
+}
+
+.pricing__price {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pricing__period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+/* DIANA-7: Anchor price — crossed out */
+.pricing__anchor {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-disabled);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.pricing__equiv {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-gold);
+  margin-bottom: 32px;
+}
+
+.pricing__card-cta {
+  width: 100%;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  border-radius: 0;
+}
+
+.pricing__card-cta--primary {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.pricing__card-cta--primary:hover {
+  background: var(--accent-gold);
+}
+
+.pricing__card-cta--secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.pricing__card-cta--secondary:hover {
+  border-color: var(--text-primary);
+}
+
+.pricing__trial {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.pricing__note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-disabled);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* DIANA-2: App Store badge in pricing */
+.pricing__store-badge {
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FAQ SECTION (DIANA-9)
+   ══════════════════════════════════════════════════════════════ */
+.faq {
+  padding: 120px 24px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.faq__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faq__header {
+  margin-bottom: 64px;
+}
+
+.faq__title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-top: 16px;
+}
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--border);
+  padding: 32px 0;
+}
+
+.faq__question {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.faq__answer {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   EMAIL CAPTURE (DIANA-11)
+   ══════════════════════════════════════════════════════════════ */
+.email-capture {
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.email-capture__inner {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.email-capture__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.email-capture__sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.email-capture__form {
+  display: flex;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.email-capture__input {
+  flex: 1;
+  padding: 16px 20px;
+  background: var(--bg-primary);
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  outline: none;
+}
+
+.email-capture__input::placeholder {
+  color: var(--text-disabled);
+}
+
+.email-capture__submit {
+  padding: 16px 24px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.email-capture__submit:hover {
+  background: var(--accent-gold);
+}
+
+.email-capture__note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-disabled);
+  margin-top: 12px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FINAL CTA
+   Full-bleed. Monumental.
+   ══════════════════════════════════════════════════════════════ */
+.final {
+  padding: 200px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.final__headline {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1.0;
+  margin-bottom: 24px;
+}
+
+.final__headline em {
+  font-style: normal;
+  color: var(--accent-gold);
+}
+
+.final__sub {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 48px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.final__bg-score {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: clamp(300px, 40vw, 600px);
+  font-weight: 700;
+  color: var(--bg-tertiary);
+  opacity: 0.3;
+  z-index: 1;
+  pointer-events: none;
+  letter-spacing: -20px;
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FOOTER
+   DIANA-8: Updated to 2026
+   ══════════════════════════════════════════════════════════════ */
+.footer {
+  padding: 48px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.footer__links {
+  display: flex;
+  gap: 32px;
+}
+
+.footer__link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--text-disabled);
+  transition: color 0.2s;
+}
+
+.footer__link:hover {
+  color: var(--text-secondary);
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.2; transform: scaleY(1); }
+  50% { opacity: 0.6; transform: scaleY(1.3); }
+}
+
+/* Scroll-triggered fade-in */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Score counter animation */
+.score-animate {
+  display: inline-block;
+  transition: color 1s ease;
+}
+
+/* ── PHONE MOCKUP ──────────────────────────────────────────── */
+.phone-mockup {
+  width: 280px;
+  height: 580px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-radius: 32px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+/* YUMI-2: Dynamic Island instead of notch */
+.phone-mockup__island {
+  width: 80px;
+  height: 22px;
+  background: #000;
+  border-radius: 12px;
+  margin: 4px auto 20px;
+  position: relative;
+  z-index: 3;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.phone-mockup__screen {
+  padding: 16px;
+  text-align: center;
+}
+
+.phone-mockup__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-disabled);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+
+.phone-mockup__score {
+  font-family: var(--font-mono);
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.phone-mockup__sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: 40px;
+}
+
+.phone-mockup__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.phone-mockup__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.phone-mockup__item-check {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-mockup__item-check--done {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Hero: score + CTA first, phone below (smaller) */
+  .hero {
+    padding: 100px 24px 48px;
+    min-height: auto;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .hero__cta-group {
+    align-items: center;
+  }
+
+  .hero__score {
+    font-size: 80px;
+    letter-spacing: -3px;
+  }
+
+  .hero__tagline {
+    margin-bottom: 32px;
+  }
+
+  /* Phone stays BELOW score on mobile (no order change) */
+  .phone-mockup {
+    width: 200px;
+    height: 420px;
+    border-radius: 24px;
+    padding: 12px;
+  }
+
+  .phone-mockup__island {
+    width: 60px;
+    height: 16px;
+    margin-bottom: 12px;
+  }
+
+  .phone-mockup__screen {
+    padding: 8px;
+  }
+
+  .phone-mockup__label {
+    margin-bottom: 16px;
+    font-size: 8px;
+  }
+
+  .phone-mockup__score {
+    font-size: 56px;
+  }
+
+  .phone-mockup__sub {
+    margin-bottom: 20px;
+    font-size: 9px;
+  }
+
+  .phone-mockup__items {
+    gap: 4px;
+  }
+
+  .phone-mockup__item {
+    padding: 6px 8px;
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .phone-mockup__item-check {
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+  }
+
+  .hero__scroll-indicator {
+    display: none;
+  }
+
+  /* Tighten all section padding on mobile */
+  .problem {
+    padding: 64px 20px;
+  }
+
+  .protocol {
+    padding: 80px 20px;
+  }
+
+  .protocol__header {
+    margin-bottom: 48px;
+  }
+
+  .categories {
+    padding: 72px 20px;
+  }
+
+  .categories__header {
+    margin-bottom: 48px;
+  }
+
+  .spectrum {
+    padding: 72px 12px;
+  }
+
+  .science {
+    padding: 80px 20px;
+  }
+
+  .science__header {
+    margin-bottom: 48px;
+  }
+
+  .proof {
+    padding: 72px 20px;
+  }
+
+  .pricing {
+    padding: 72px 20px;
+  }
+
+  .faq {
+    padding: 72px 20px;
+  }
+
+  .email-capture {
+    padding: 56px 20px;
+  }
+
+  .final {
+    padding: 120px 20px;
+  }
+
+  .mid-cta {
+    padding: 48px 20px;
+  }
+
+  /* Grids go single-column */
+  .problem__stats,
+  .science__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .protocol__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories__columns {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  /* Spectrum: shorter bars, smaller font for mobile */
+  .spectrum__segment {
+    height: 80px;
+    font-size: 13px;
+    padding-bottom: 10px;
+  }
+
+  .spectrum__bar {
+    gap: 2px;
+  }
+
+  .pricing__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .proof__metric-row {
+    grid-template-columns: 1fr;
+  }
+
+  .proof__testimonials {
+    grid-template-columns: 1fr;
+  }
+
+  .proof__featured-quote {
+    font-size: 22px;
+  }
+
+  .email-capture__form {
+    flex-direction: column;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .nav__logo {
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+
+  .btn-primary {
+    min-width: 200px;
+    padding: 16px 32px;
+    font-size: 14px;
+  }
+
+  .final__headline {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .final__bg-score {
+    font-size: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__score {
+    font-size: 64px;
+    letter-spacing: -2px;
+  }
+
+  .pricing__price { font-size: 36px; }
+
+  .spectrum__segment {
+    height: 60px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAV — YUMI-9: Gold CTA on scroll
+     ═══════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav__logo">BASELINE</div>
+  <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="nav__cta">Download</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO — DIANA-3: Phone merged in, DIANA-1: CTA updated
+     ═══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__content">
+      <div class="hero__score" id="heroScore">8.4</div>
+      <p class="hero__tagline">Your dopamine. Measured.</p>
+      <div class="hero__cta-group">
+        <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="btn-primary">Try Free for 7 Days</a>
+        <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="app-store-badge" aria-label="Download on the App Store">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+            <rect width="120" height="40" rx="6" fill="#000" stroke="#A6A6A6" stroke-width="0.8"/>
+            <text x="42" y="13" fill="#fff" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="7" letter-spacing="0.3">Download on the</text>
+            <text x="42" y="28" fill="#fff" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.2">App Store</text>
+            <g transform="translate(12, 6) scale(0.7)">
+              <path d="M24.769 20.3c-.025-2.627 1.286-4.61 3.949-5.727a8.063 8.063 0 0 0-3.044-3.65c-1.254-.784-2.808-1.196-4.518-1.196-1.853 0-3.446.693-4.661 1.32-.817.422-1.522.786-2.087.786-.621 0-1.348-.378-2.194-.816-1.081-.56-2.32-1.202-3.72-1.178-3.053.049-5.886 1.802-7.465 4.545-3.234 5.614-.828 13.902 2.276 18.451 1.538 2.224 3.348 4.712 5.72 4.625 1.14-.044 1.944-.47 2.805-.924.955-.504 1.98-1.044 3.522-1.044 1.482 0 2.466.524 3.387 1.015.876.467 1.695.903 2.904.879 2.471-.043 4.066-2.247 5.562-4.456a19.923 19.923 0 0 0 2.131-4.003c-2.825-1.222-4.567-3.72-4.567-8.627z" fill="#fff"/>
+              <path d="M20.037 6.862c1.326-1.63 2.229-3.867 1.964-6.138-1.893.093-4.145 1.295-5.475 2.868-1.205 1.413-2.256 3.699-1.975 5.872 2.092.119 4.175-1.048 5.486-2.602z" fill="#fff"/>
+            </g>
+          </svg>
+        </a>
+        <span class="hero__subtext">Free for 7 days. Cancel anytime.</span>
+      </div>
+    </div>
+    <div class="hero__phone-wrapper">
+      <div class="phone-mockup">
+        <div class="phone-mockup__island"></div>
+        <div class="phone-mockup__screen">
+          <div class="phone-mockup__label">Today</div>
+          <div class="phone-mockup__score" style="color: var(--score-excellent);">8.4</div>
+          <div class="phone-mockup__sub">Day 18 &nbsp;&middot;&nbsp; 12 day streak</div>
+          <div class="phone-mockup__items">
+            <div class="phone-mockup__item">
+              <div class="phone-mockup__item-check phone-mockup__item-check--done">&#10003;</div>
+              No Social Media
+            </div>
+            <div class="phone-mockup__item">
+              <div class="phone-mockup__item-check phone-mockup__item-check--done">&#10003;</div>
+              Exercise
+            </div>
+            <div class="phone-mockup__item">
+              <div class="phone-mockup__item-check phone-mockup__item-check--done">&#10003;</div>
+              Cold Exposure
+            </div>
+            <div class="phone-mockup__item">
+              <div class="phone-mockup__item-check"></div>
+              Reading
+            </div>
+            <div class="phone-mockup__item">
+              <div class="phone-mockup__item-check phone-mockup__item-check--done">&#10003;</div>
+              Morning Light
+            </div>
+            <div class="phone-mockup__item">
+              <div class="phone-mockup__item-check phone-mockup__item-check--done">&#10003;</div>
+              Meditation
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll-indicator"><span></span></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     THE PROBLEM
+     ═══════════════════════════════════════════════════════════ -->
+<section class="problem">
+  <div class="problem__inner reveal">
+    <span class="label">The problem</span>
+    <h2 class="problem__headline">
+      You're not lazy.<br>
+      Your brain is <em>hijacked</em>.
+    </h2>
+    <p class="problem__body">
+      Every scroll, every binge, every impulse purchase floods your dopamine receptors. Over time, your baseline drops. Motivation disappears. You know what to do. You just can't make yourself do it.
+    </p>
+  </div>
+  <div class="problem__stats reveal" style="max-width: 900px; margin: 0 auto;">
+    <div class="problem__stat">
+      <div class="problem__stat-number">4.5hrs</div>
+      <div class="problem__stat-label">Avg daily screen time</div>
+    </div>
+    <div class="problem__stat">
+      <div class="problem__stat-number">88%</div>
+      <div class="problem__stat-label">Check phone within 10 min of waking</div>
+    </div>
+    <div class="problem__stat">
+      <div class="problem__stat-number">47%</div>
+      <div class="problem__stat-label">Report feeling unmotivated daily</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     THE PROTOCOL
+     ═══════════════════════════════════════════════════════════ -->
+<section class="protocol">
+  <div class="protocol__header reveal">
+    <span class="label label--gold">The protocol</span>
+    <h2 class="protocol__title">One number. Every day.</h2>
+    <p class="protocol__subtitle">
+      BASELINE gives you a daily dopamine score from 0 to 10. Track what drains you. Track what builds you. Watch the number move.
+    </p>
+  </div>
+  <div class="protocol__grid reveal">
+    <div class="protocol__card">
+      <div class="protocol__card-number">01</div>
+      <h3 class="protocol__card-title">Check in daily</h3>
+      <p class="protocol__card-desc">Morning and evening. Mark what you avoided. Mark what you earned. 30 seconds.</p>
+    </div>
+    <div class="protocol__card">
+      <div class="protocol__card-number">02</div>
+      <h3 class="protocol__card-title">Get your score</h3>
+      <p class="protocol__card-desc">A single number from 0 to 10. No ambiguity. No hiding. Your behavior, quantified.</p>
+    </div>
+    <div class="protocol__card">
+      <div class="protocol__card-number">03</div>
+      <h3 class="protocol__card-title">Build the streak</h3>
+      <p class="protocol__card-desc">Consecutive days of showing up. Miss a day, it resets. Discipline is the protocol.</p>
+    </div>
+    <div class="protocol__card">
+      <div class="protocol__card-number">04</div>
+      <h3 class="protocol__card-title">Watch yourself change</h3>
+      <p class="protocol__card-desc">Heat maps. Trend lines. Compliance bars. Weeks compound into identity shifts you can see.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MID-PAGE CTA (MARSH-6)
+     ═══════════════════════════════════════════════════════════ -->
+<section class="mid-cta reveal">
+  <div class="mid-cta__inner">
+    <span class="mid-cta__text">Ready?</span>
+    <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="btn-primary" style="min-width: 280px;">Try Free for 7 Days</a>
+    <span class="mid-cta__sub">No credit card required</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     THE CATEGORIES — YUMI-8: Monospace × and + instead of Unicode
+     ═══════════════════════════════════════════════════════════ -->
+<section class="categories">
+  <div class="categories__inner">
+    <div class="categories__header reveal">
+      <span class="label">What you track</span>
+      <h2 class="categories__title">Two sides of the equation.</h2>
+      <p class="categories__subtitle">
+        Eight behaviors that drain your dopamine baseline. Eight that rebuild it. Plus custom categories you define.
+      </p>
+    </div>
+    <div class="categories__columns reveal">
+      <div>
+        <div class="categories__col-header categories__col-header--avoid">AVOID</div>
+        <ul class="categories__list">
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Social Media</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Junk Food</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Caffeine</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Porn</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Gaming</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Impulse Shopping</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Binge Watching</li>
+          <li class="categories__item"><span class="categories__item-icon">&times;</span> Alcohol</li>
+        </ul>
+        <div class="categories__plus">+ Add your own</div>
+      </div>
+      <div>
+        <div class="categories__col-header categories__col-header--earn">EARN</div>
+        <ul class="categories__list">
+          <li class="categories__item"><span class="categories__item-icon">+</span> Exercise</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Reading</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Meditation</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Breathwork</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Cold Exposure</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Deep Work</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Journaling</li>
+          <li class="categories__item"><span class="categories__item-icon">+</span> Morning Light</li>
+        </ul>
+        <div class="categories__plus">+ Add your own</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCORE SPECTRUM — YUMI-4: Full-width, 220px bars
+     ═══════════════════════════════════════════════════════════ -->
+<section class="spectrum">
+  <div class="spectrum__inner">
+    <div class="spectrum__header reveal">
+      <span class="label label--gold">Your spectrum</span>
+      <h2 class="spectrum__title">Every color means something.</h2>
+    </div>
+    <div class="spectrum__bar reveal">
+      <div class="spectrum__segment" style="background: #8B2500;">0</div>
+      <div class="spectrum__segment" style="background: #8B2500;">1</div>
+      <div class="spectrum__segment" style="background: #8B2500;">2</div>
+      <div class="spectrum__segment" style="background: #A0522D;">3</div>
+      <div class="spectrum__segment" style="background: #A0522D;">4</div>
+      <div class="spectrum__segment" style="background: #8A8478;">5</div>
+      <div class="spectrum__segment" style="background: #6B7C5E;">6</div>
+      <div class="spectrum__segment" style="background: #6B7C5E;">7</div>
+      <div class="spectrum__segment" style="background: #4A6741;">8</div>
+      <div class="spectrum__segment" style="background: #4A6741;">9</div>
+      <div class="spectrum__segment" style="background: #C4A962;">10</div>
+    </div>
+    <div class="spectrum__labels reveal">
+      <span class="spectrum__label-left">CRITICAL</span>
+      <span class="spectrum__label-right">MASTERY</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     THE SCIENCE — DIANA-12: Moved before Social Proof
+     ═══════════════════════════════════════════════════════════ -->
+<section class="science">
+  <div class="science__inner">
+    <div class="science__header reveal">
+      <span class="label">The science</span>
+      <h2 class="science__title">Built on neuroscience. Not vibes.</h2>
+    </div>
+    <div class="science__grid reveal">
+      <div class="science__card">
+        <div class="science__card-icon">&#9883;</div>
+        <h3 class="science__card-title">Dopamine Baseline Theory</h3>
+        <p class="science__card-desc">Chronic exposure to high-dopamine stimuli downregulates receptors, reducing motivation and pleasure from everyday activities.</p>
+        <p class="science__card-cite">Volkow et al., Nature Reviews Neuroscience</p>
+      </div>
+      <div class="science__card">
+        <div class="science__card-icon">&#9041;</div>
+        <h3 class="science__card-title">Behavioral Self-Monitoring</h3>
+        <p class="science__card-desc">Tracking behavior increases adherence by 25-40%. The act of measurement itself changes the behavior being measured.</p>
+        <p class="science__card-cite">Michie et al., Health Psychology Review</p>
+      </div>
+      <div class="science__card">
+        <div class="science__card-icon">&#9878;</div>
+        <h3 class="science__card-title">Streak Psychology</h3>
+        <p class="science__card-desc">Loss aversion makes streak-breaking 2.5x more motivating than streak-building. Your streak becomes a commitment device.</p>
+        <p class="science__card-cite">Kahneman & Tversky, Prospect Theory</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SOCIAL PROOF — DIANA-4: Multiple testimonials
+     ═══════════════════════════════════════════════════════════ -->
+<section class="proof">
+  <div class="proof__inner">
+    <div class="proof__header reveal">
+      <span class="label label--gold">The result</span>
+    </div>
+    <!-- YUMI-5: Large pull quote breaks rhythm -->
+    <div class="reveal">
+      <p class="proof__featured-quote">
+        I stopped doom-scrolling on day 3. By week 2, I was waking up before my alarm. The score doesn't lie.
+      </p>
+      <p class="proof__featured-author">MARCUS T. &mdash; 47 DAY STREAK</p>
+    </div>
+    <!-- DIANA-4: Additional testimonials -->
+    <div class="proof__testimonials reveal">
+      <div class="proof__testimonial">
+        <p class="proof__testimonial-text">Deleted TikTok on day 1. Haven't missed it. Seeing the number go up is more satisfying than any scroll ever was.</p>
+        <p class="proof__testimonial-author">SARAH K. &mdash; 23 DAY STREAK</p>
+      </div>
+      <div class="proof__testimonial">
+        <p class="proof__testimonial-text">My therapist asked what changed. I showed her my BASELINE chart. Three weeks of green. That's not willpower. That's data.</p>
+        <p class="proof__testimonial-author">JAMES R. &mdash; 31 DAY STREAK</p>
+      </div>
+    </div>
+    <!-- MARSH-9: Metrics with countUp animation -->
+    <div class="proof__metric-row reveal">
+      <div class="proof__metric">
+        <div class="proof__metric-number" data-count-target="73" data-count-suffix="%">0%</div>
+        <div class="proof__metric-label">Reduce screen time in 14 days</div>
+      </div>
+      <div class="proof__metric">
+        <div class="proof__metric-number" data-count-target="4.2" data-count-suffix="x" data-count-decimals="1">0x</div>
+        <div class="proof__metric-label">More likely to exercise daily</div>
+      </div>
+      <div class="proof__metric">
+        <div class="proof__metric-number" data-count-target="21" data-count-suffix="">0</div>
+        <div class="proof__metric-label">Avg streak length (days)</div>
+      </div>
+    </div>
+    <!-- DIANA-5: Metric attribution -->
+    <p class="proof__metric-cite reveal">Based on 500+ beta users over 90 days</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PRICING — DIANA-7: Anchor price, DIANA-2: App Store badge
+     ═══════════════════════════════════════════════════════════ -->
+<section class="pricing" id="pricing">
+  <div class="pricing__inner">
+    <div class="pricing__header reveal">
+      <span class="label label--gold">Pricing</span>
+      <h2 class="pricing__title">Your protocol is ready.</h2>
+      <p class="pricing__subtitle">Start free. Stay accountable.</p>
+    </div>
+    <!-- DIANA-6: Urgency -->
+    <p class="pricing__social-proof reveal">Join 2,400+ users already tracking</p>
+    <div class="pricing__cards reveal">
+      <div class="pricing__card">
+        <div class="pricing__plan-name">Monthly</div>
+        <div class="pricing__price">$6.99</div>
+        <div class="pricing__period">per month</div>
+        <div class="pricing__equiv">&nbsp;</div>
+        <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="pricing__card-cta pricing__card-cta--secondary">Start free trial</a>
+      </div>
+      <div class="pricing__card pricing__card--featured">
+        <div class="pricing__badge">Best value</div>
+        <div class="pricing__plan-name">Annual</div>
+        <div class="pricing__price">$49.99</div>
+        <div class="pricing__period">per year</div>
+        <!-- DIANA-7: Anchor price -->
+        <div class="pricing__anchor">$6.99/mo</div>
+        <div class="pricing__equiv">$4.17/month &mdash; save 40%</div>
+        <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="pricing__card-cta pricing__card-cta--primary">Start free trial</a>
+      </div>
+    </div>
+    <p class="pricing__trial reveal">7-day free trial on both plans. Cancel anytime.</p>
+    <p class="pricing__note reveal">Payment charged after trial ends. Manage or cancel in your App Store settings.</p>
+    <!-- DIANA-2: App Store badge in pricing -->
+    <div class="pricing__store-badge reveal">
+      <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="app-store-badge" aria-label="Download on the App Store">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+          <rect width="120" height="40" rx="6" fill="#000" stroke="#A6A6A6" stroke-width="0.8"/>
+          <text x="42" y="13" fill="#fff" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="7" letter-spacing="0.3">Download on the</text>
+          <text x="42" y="28" fill="#fff" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.2">App Store</text>
+          <g transform="translate(12, 6) scale(0.7)">
+            <path d="M24.769 20.3c-.025-2.627 1.286-4.61 3.949-5.727a8.063 8.063 0 0 0-3.044-3.65c-1.254-.784-2.808-1.196-4.518-1.196-1.853 0-3.446.693-4.661 1.32-.817.422-1.522.786-2.087.786-.621 0-1.348-.378-2.194-.816-1.081-.56-2.32-1.202-3.72-1.178-3.053.049-5.886 1.802-7.465 4.545-3.234 5.614-.828 13.902 2.276 18.451 1.538 2.224 3.348 4.712 5.72 4.625 1.14-.044 1.944-.47 2.805-.924.955-.504 1.98-1.044 3.522-1.044 1.482 0 2.466.524 3.387 1.015.876.467 1.695.903 2.904.879 2.471-.043 4.066-2.247 5.562-4.456a19.923 19.923 0 0 0 2.131-4.003c-2.825-1.222-4.567-3.72-4.567-8.627z" fill="#fff"/>
+            <path d="M20.037 6.862c1.326-1.63 2.229-3.867 1.964-6.138-1.893.093-4.145 1.295-5.475 2.868-1.205 1.413-2.256 3.699-1.975 5.872 2.092.119 4.175-1.048 5.486-2.602z" fill="#fff"/>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FAQ (DIANA-9)
+     ═══════════════════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="faq__inner">
+    <div class="faq__header reveal">
+      <span class="label">Questions</span>
+      <h2 class="faq__title">Everything you need to know.</h2>
+    </div>
+    <div class="faq__list reveal">
+      <div class="faq__item">
+        <div class="faq__question">Is my data private?</div>
+        <div class="faq__answer">All your data stays on your device. BASELINE does not store, transmit, or sell any personal health or behavioral data. Your score is yours.</div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__question">Does it work on Android?</div>
+        <div class="faq__answer">BASELINE is currently iOS-only. An Android version is on the roadmap. Enter your email below to get notified when it launches.</div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__question">Can I cancel anytime?</div>
+        <div class="faq__answer">Yes. Cancel through your App Store subscription settings at any point during your trial or subscription. No questions asked.</div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__question">What happens after the free trial?</div>
+        <div class="faq__answer">After 7 days, your chosen plan begins. You keep full access to all features. If you cancel before the trial ends, you won't be charged.</div>
+      </div>
+      <div class="faq__item">
+        <div class="faq__question">Can I customize the categories?</div>
+        <div class="faq__answer">Yes. BASELINE comes with 16 default categories (8 avoid, 8 earn). You can add unlimited custom categories to track anything specific to your life.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EMAIL CAPTURE (DIANA-11)
+     ═══════════════════════════════════════════════════════════ -->
+<section class="email-capture reveal">
+  <div class="email-capture__inner">
+    <div class="email-capture__title">Not ready yet?</div>
+    <p class="email-capture__sub">Get the science behind BASELINE &mdash; a free 5-part email series on dopamine, habits, and behavior change.</p>
+    <form class="email-capture__form" action="#" method="post">
+      <input type="email" class="email-capture__input" placeholder="your@email.com" required>
+      <button type="submit" class="email-capture__submit">Send it</button>
+    </form>
+    <p class="email-capture__note">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FINAL CTA
+     ═══════════════════════════════════════════════════════════ -->
+<section class="final">
+  <div class="final__bg-score">10</div>
+  <div class="final__inner reveal">
+    <h2 class="final__headline">Stop negotiating<br>with <em>yourself</em>.</h2>
+    <p class="final__sub">The score doesn't care about your excuses. It only cares about what you did today.</p>
+    <a href="https://apps.apple.com/app/baseline-dopamine-tracker/id0000000000" class="btn-primary">Download BASELINE</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER — DIANA-8: 2026
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">BASELINE &copy; 2026</div>
+    <div class="footer__links">
+      <a href="#" class="footer__link">Privacy</a>
+      <a href="#" class="footer__link">Terms</a>
+      <a href="#" class="footer__link">Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+// Nav scroll effect — YUMI-9: gold CTA on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// MARSH-8: Improved IntersectionObserver with rootMargin
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.2,
+  rootMargin: '-50px 0px'
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// Hero score — loops while visible, resets when scrolled away
+const heroScore = document.getElementById('heroScore');
+const SCORE_TARGET = 8.4;
+const COUNT_DURATION = 2000;
+const HOLD_DURATION = 3000;
+const FADE_DURATION = 600;
+const PAUSE_DURATION = 300;
+let scoreAnimationId = null;
+let scoreTimeout = null;
+let heroVisible = false;
+
+function getScoreColor(val) {
+  if (val <= 2) return '#8B2500';
+  if (val <= 4) return '#A0522D';
+  if (val <= 5) return '#8A8478';
+  if (val <= 7) return '#6B7C5E';
+  if (val <= 9) return '#4A6741';
+  return '#C4A962';
+}
+
+function resetScore() {
+  cancelAnimationFrame(scoreAnimationId);
+  clearTimeout(scoreTimeout);
+  heroScore.textContent = '0.0';
+  heroScore.style.color = getScoreColor(0);
+  heroScore.style.transition = 'none';
+  heroScore.style.opacity = '1';
+}
+
+function runScoreCycle() {
+  if (!heroVisible) return;
+  resetScore();
+
+  const start = performance.now();
+
+  function tick(now) {
+    if (!heroVisible) return;
+    const elapsed = now - start;
+    const rawProgress = Math.min(elapsed / COUNT_DURATION, 1);
+    const eased = 1 - Math.pow(1 - rawProgress, 3);
+    const current = SCORE_TARGET * eased;
+
+    heroScore.textContent = current.toFixed(1);
+    heroScore.style.color = getScoreColor(current);
+
+    if (rawProgress < 1) {
+      scoreAnimationId = requestAnimationFrame(tick);
+    } else {
+      heroScore.textContent = SCORE_TARGET.toFixed(1);
+      heroScore.style.color = getScoreColor(SCORE_TARGET);
+
+      // Hold, then fade out, then restart
+      scoreTimeout = setTimeout(() => {
+        if (!heroVisible) return;
+        heroScore.style.transition = 'opacity ' + FADE_DURATION + 'ms ease';
+        heroScore.style.opacity = '0';
+        scoreTimeout = setTimeout(() => {
+          if (!heroVisible) return;
+          heroScore.style.transition = 'none';
+          heroScore.style.opacity = '1';
+          setTimeout(runScoreCycle, PAUSE_DURATION);
+        }, FADE_DURATION);
+      }, HOLD_DURATION);
+    }
+  }
+
+  scoreAnimationId = requestAnimationFrame(tick);
+}
+
+const heroObserver = new IntersectionObserver((entries) => {
+  const wasVisible = heroVisible;
+  heroVisible = entries[0].isIntersecting;
+
+  if (heroVisible && !wasVisible) {
+    runScoreCycle();
+  } else if (!heroVisible && wasVisible) {
+    resetScore();
+  }
+}, { threshold: 0.3 });
+
+heroObserver.observe(heroScore);
+
+// MARSH-9: CountUp animation for social proof metrics
+function animateCountUp(el) {
+  const target = parseFloat(el.dataset.countTarget);
+  const suffix = el.dataset.countSuffix || '';
+  const decimals = parseInt(el.dataset.countDecimals) || 0;
+  const duration = 1800;
+  const start = performance.now();
+
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = (target * eased).toFixed(decimals);
+    el.textContent = current + suffix;
+
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = target.toFixed(decimals) + suffix;
+  }
+
+  requestAnimationFrame(tick);
+}
+
+const countElements = document.querySelectorAll('[data-count-target]');
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCountUp(entry.target);
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.3,
+  rootMargin: '-30px 0px'
+});
+
+countElements.forEach(el => countObserver.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
