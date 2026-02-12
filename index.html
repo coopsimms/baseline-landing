@@ -1258,111 +1258,6 @@ img { max-width: 100%; display: block; }
   color: var(--text-secondary);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   LEGAL PAGES (Privacy, Terms, Support)
-   Full-screen overlay triggered by hash routes
-   ══════════════════════════════════════════════════════════════ */
-.legal-page {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2000;
-  background: var(--bg-primary);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.legal-page.active {
-  display: block;
-}
-
-.legal-page__inner {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 40px 24px 80px;
-}
-
-.legal-page__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--text-secondary);
-  margin-bottom: 40px;
-  padding: 8px 0;
-  transition: color 0.2s;
-  cursor: pointer;
-  background: none;
-  border: none;
-}
-
-.legal-page__back:hover {
-  color: var(--accent-gold);
-}
-
-.legal-page__back::before {
-  content: '\2190';
-  font-size: 16px;
-}
-
-.legal-page h1 {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.legal-page__updated {
-  font-size: 12px;
-  color: var(--text-disabled);
-  margin-bottom: 32px;
-}
-
-.legal-page__subtitle {
-  font-size: 14px;
-  color: var(--text-disabled);
-  margin-bottom: 32px;
-}
-
-.legal-page h2 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-top: 28px;
-  margin-bottom: 10px;
-}
-
-.legal-page p {
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--text-secondary);
-}
-
-.legal-page a {
-  color: var(--accent-gold);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.legal-page a:hover {
-  color: var(--text-primary);
-}
-
-.legal-page__legal-links {
-  margin-top: 28px;
-}
-
-.legal-page__legal-links a {
-  display: block;
-  margin-bottom: 8px;
-}
-
 /* ── ANIMATIONS ─────────────────────────────────────────────── */
 @keyframes fadeUp {
   to { opacity: 1; transform: translateY(0); }
@@ -2122,121 +2017,15 @@ img { max-width: 100%; display: block; }
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     LEGAL PAGES — Privacy, Terms, Support (hash-routed overlays)
-     ═══════════════════════════════════════════════════════════ -->
-<div class="legal-page" id="page-privacy">
-  <div class="legal-page__inner">
-    <button class="legal-page__back" onclick="closeLegalPage()">Back</button>
-    <h1>Privacy Policy</h1>
-    <p class="legal-page__updated">Last updated: February 2026</p>
-
-    <h2>What We Collect</h2>
-    <p>BASELINE stores all your data locally on your device. We do not collect, transmit, or store any personal information on external servers. Your scores, streaks, categories, and history never leave your phone.</p>
-
-    <h2>Analytics</h2>
-    <p>We use anonymous analytics (PostHog) to understand how features are used. This data cannot be tied to your identity. We track screen views, feature usage patterns, and crash reports. We never track the content of your categories or scores.</p>
-
-    <h2>Subscriptions</h2>
-    <p>Subscription purchases are processed by Apple through the App Store. We use RevenueCat to manage subscription status. RevenueCat receives an anonymous identifier &mdash; never your name, email, or personal data.</p>
-
-    <h2>Push Notifications</h2>
-    <p>All notifications are generated locally on your device. No push notification data is sent to or from any server.</p>
-
-    <h2>Data Deletion</h2>
-    <p>You can delete all your data at any time from Settings &rarr; Reset All Data. This permanently removes all local data. Since we don't store anything remotely, there is nothing else to delete.</p>
-
-    <h2>Third-Party Services</h2>
-    <p>
-      &bull; Apple App Store (subscription processing)<br>
-      &bull; RevenueCat (subscription management)<br>
-      &bull; PostHog (anonymous analytics)<br><br>
-      Each service has its own privacy policy. None receive personally identifiable information from BASELINE.
-    </p>
-
-    <h2>Contact</h2>
-    <p>Questions? Email <a href="mailto:baseline.app.help@gmail.com">baseline.app.help@gmail.com</a></p>
-  </div>
-</div>
-
-<div class="legal-page" id="page-terms">
-  <div class="legal-page__inner">
-    <button class="legal-page__back" onclick="closeLegalPage()">Back</button>
-    <h1>Terms of Service</h1>
-    <p class="legal-page__updated">Last updated: February 2026</p>
-
-    <h2>1. Acceptance</h2>
-    <p>By downloading or using BASELINE ("the App"), you agree to these Terms of Service. If you do not agree, do not use the App.</p>
-
-    <h2>2. Description of Service</h2>
-    <p>BASELINE is a personal dopamine tracking application that provides a daily score based on behaviors you choose to track. The App is designed for personal wellness tracking and does not provide medical advice, diagnoses, or treatment.</p>
-
-    <h2>3. Subscriptions</h2>
-    <p>BASELINE offers auto-renewing subscriptions. Payment is charged to your Apple ID account at confirmation of purchase. Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel subscriptions in your App Store account settings.</p>
-
-    <h2>4. Free Trial</h2>
-    <p>We may offer a free trial period. If you do not cancel before the trial ends, you will be automatically charged the subscription fee. Unused portions of a free trial are forfeited upon purchasing a subscription.</p>
-
-    <h2>5. User Data</h2>
-    <p>All personal data (scores, streaks, categories) is stored locally on your device. We do not store your personal tracking data on any server. You are responsible for backing up your device. See our <a href="#privacy">Privacy Policy</a> for details on anonymous analytics.</p>
-
-    <h2>6. Disclaimer</h2>
-    <p>The App is provided "as is" without warranties of any kind. BASELINE is not a medical device and should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified health provider with questions about your health or well-being.</p>
-
-    <h2>7. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by law, the developers of BASELINE shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the App.</p>
-
-    <h2>8. Changes</h2>
-    <p>We reserve the right to modify these Terms at any time. Continued use of the App after changes constitutes acceptance of the revised Terms.</p>
-
-    <h2>9. Contact</h2>
-    <p>Questions? Email <a href="mailto:baseline.app.help@gmail.com">baseline.app.help@gmail.com</a></p>
-  </div>
-</div>
-
-<div class="legal-page" id="page-support">
-  <div class="legal-page__inner">
-    <button class="legal-page__back" onclick="closeLegalPage()">Back</button>
-    <h1>Support</h1>
-    <p class="legal-page__subtitle">BASELINE: Dopamine Tracker</p>
-
-    <h2>Contact Us</h2>
-    <p>For questions, bug reports, or feedback, email us at <a href="mailto:baseline.app.help@gmail.com">baseline.app.help@gmail.com</a>. We typically respond within 24 hours.</p>
-
-    <h2>Common Questions</h2>
-
-    <h2>How is my score calculated?</h2>
-    <p>Your daily score is based on the items you check off. Each completed item contributes to your 0&ndash;10 score. The more consistent you are with avoiding drains and earning dopamine, the higher your score.</p>
-
-    <h2>Where is my data stored?</h2>
-    <p>All data is stored locally on your device. Nothing is sent to external servers. If you delete the app, your data is permanently lost.</p>
-
-    <h2>How do I cancel my subscription?</h2>
-    <p>Open the Settings app on your iPhone &rarr; tap your name &rarr; Subscriptions &rarr; BASELINE &rarr; Cancel Subscription. You will retain access until the end of your current billing period.</p>
-
-    <h2>How do I reset my data?</h2>
-    <p>Go to Settings &rarr; Reset All Data. This permanently removes all scores, streaks, and history from your device.</p>
-
-    <h2>How do streaks work?</h2>
-    <p>Your streak counts consecutive days where you logged a score greater than zero. Missing a day resets it.</p>
-
-    <h2>Legal</h2>
-    <div class="legal-page__legal-links">
-      <a href="#privacy">Privacy Policy</a>
-      <a href="#terms">Terms of Service</a>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════
      FOOTER — DIANA-8: 2026
      ═══════════════════════════════════════════════════════════ -->
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__brand">BASELINE &copy; 2026</div>
     <div class="footer__links">
-      <a href="#privacy" class="footer__link">Privacy</a>
-      <a href="#terms" class="footer__link">Terms</a>
-      <a href="#support" class="footer__link">Support</a>
+      <a href="/privacy" class="footer__link">Privacy</a>
+      <a href="/terms" class="footer__link">Terms</a>
+      <a href="/support" class="footer__link">Support</a>
     </div>
   </div>
 </footer>
@@ -2386,53 +2175,16 @@ const countObserver = new IntersectionObserver((entries) => {
 
 countElements.forEach(el => countObserver.observe(el));
 
-// Smooth scroll for anchor links (skip legal page hashes)
-const legalHashes = ['#privacy', '#terms', '#support'];
+// Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function(e) {
-    const href = this.getAttribute('href');
-    if (legalHashes.includes(href)) return; // handled by hashchange
     e.preventDefault();
-    const target = document.querySelector(href);
+    const target = document.querySelector(this.getAttribute('href'));
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
 });
-
-// Legal page hash routing
-function openLegalPage(hash) {
-  const pages = document.querySelectorAll('.legal-page');
-  pages.forEach(p => p.classList.remove('active'));
-
-  const id = 'page-' + hash.replace('#', '');
-  const page = document.getElementById(id);
-  if (page) {
-    page.classList.add('active');
-    page.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeLegalPage() {
-  document.querySelectorAll('.legal-page').forEach(p => p.classList.remove('active'));
-  document.body.style.overflow = '';
-  history.pushState(null, '', window.location.pathname);
-}
-
-function handleHash() {
-  const hash = window.location.hash;
-  if (legalHashes.includes(hash)) {
-    openLegalPage(hash);
-  } else {
-    document.querySelectorAll('.legal-page').forEach(p => p.classList.remove('active'));
-    document.body.style.overflow = '';
-  }
-}
-
-window.addEventListener('hashchange', handleHash);
-// Check hash on page load (for direct links)
-if (window.location.hash) handleHash();
 </script>
 
 </body>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — BASELINE</title>
+<meta name="description" content="BASELINE Support. Get help with your dopamine tracker, subscription, or data.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --text-primary: #F5F0EB;
+  --text-secondary: #8A8478;
+  --text-tertiary: #5C5549;
+  --text-disabled: #3A3632;
+  --accent-gold: #C4A962;
+  --border: #2A2620;
+  --font-display: -apple-system, 'Helvetica Neue', 'Arial', sans-serif;
+  --font-mono: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+a { color: var(--accent-gold); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-primary); }
+
+/* ── NAV ────────────────────────────────────────────────────── */
+.nav {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav__back {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav__back:hover {
+  color: var(--accent-gold);
+}
+
+/* ── CONTENT ────────────────────────────────────────────────── */
+.content {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 64px 24px 120px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-disabled);
+  margin-bottom: 48px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 36px;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.legal-links {
+  margin-top: 12px;
+}
+
+.legal-links a {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+.footer {
+  padding: 48px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.footer__links {
+  display: flex;
+  gap: 32px;
+}
+
+.footer__link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--text-disabled);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer__link:hover {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .footer__inner {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav__logo">BASELINE</a>
+  <a href="/" class="nav__back">&larr; Back</a>
+</nav>
+
+<div class="content">
+  <h1>Support</h1>
+  <p class="subtitle">BASELINE: Dopamine Tracker</p>
+
+  <h2>Contact Us</h2>
+  <p>For questions, bug reports, or feedback, email us at <a href="mailto:baseline.app.help@gmail.com">baseline.app.help@gmail.com</a>. We typically respond within 24 hours.</p>
+
+  <h2>Common Questions</h2>
+
+  <h2>How is my score calculated?</h2>
+  <p>Your daily score is based on the items you check off. Each completed item contributes to your 0&ndash;10 score. The more consistent you are with avoiding drains and earning dopamine, the higher your score.</p>
+
+  <h2>Where is my data stored?</h2>
+  <p>All data is stored locally on your device. Nothing is sent to external servers. If you delete the app, your data is permanently lost.</p>
+
+  <h2>How do I cancel my subscription?</h2>
+  <p>Open the Settings app on your iPhone &rarr; tap your name &rarr; Subscriptions &rarr; BASELINE &rarr; Cancel Subscription. You will retain access until the end of your current billing period.</p>
+
+  <h2>How do I reset my data?</h2>
+  <p>Go to Settings &rarr; Reset All Data. This permanently removes all scores, streaks, and history from your device.</p>
+
+  <h2>How do streaks work?</h2>
+  <p>Your streak counts consecutive days where you logged a score greater than zero. Missing a day resets it.</p>
+
+  <h2>Legal</h2>
+  <div class="legal-links">
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">BASELINE &copy; 2026</div>
+    <div class="footer__links">
+      <a href="/privacy" class="footer__link">Privacy</a>
+      <a href="/terms" class="footer__link">Terms</a>
+      <a href="/support" class="footer__link">Support</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
